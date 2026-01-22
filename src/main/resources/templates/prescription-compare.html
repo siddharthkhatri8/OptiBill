@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Prescription Comparison</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background: #006064;
+            color: white;
+        }
+        h2 { text-align: center; }
+        .note {
+            text-align: center;
+            margin-top: 20px;
+            color: red;
+        }
+        a {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            text-align: center;
+            padding: 10px;
+            background: #006064;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<h2 th:if="${customer != null}"
+    th:text="'Prescription Comparison - ' + ${customer.name}">
+</h2>
+
+
+<div th:if="${message}" class="note">
+    <p th:text="${message}"></p>
+</div>
+
+<table th:if="${newPres != null}">
+    <tr>
+        <th>Parameter</th>
+        <th>Old Prescription</th>
+        <th>New Prescription</th>
+    </tr>
+
+    <tr>
+        <td>Right SPH</td>
+        <td th:text="${oldPres.rightSph}"></td>
+        <td th:text="${newPres.rightSph}"></td>
+    </tr>
+    <tr>
+        <td>Right CYL</td>
+        <td th:text="${oldPres.rightCyl}"></td>
+        <td th:text="${newPres.rightCyl}"></td>
+    </tr>
+    <tr>
+        <td>Right AXIS</td>
+        <td th:text="${oldPres.rightAxis}"></td>
+        <td th:text="${newPres.rightAxis}"></td>
+    </tr>
+
+    <tr>
+        <td>Left SPH</td>
+        <td th:text="${oldPres.leftSph}"></td>
+        <td th:text="${newPres.leftSph}"></td>
+    </tr>
+    <tr>
+        <td>Left CYL</td>
+        <td th:text="${oldPres.leftCyl}"></td>
+        <td th:text="${newPres.leftCyl}"></td>
+    </tr>
+    <tr>
+        <td>Left AXIS</td>
+        <td th:text="${oldPres.leftAxis}"></td>
+        <td th:text="${newPres.leftAxis}"></td>
+    </tr>
+
+    <tr>
+        <td>PD</td>
+        <td th:text="${oldPres.pd}"></td>
+        <td th:text="${newPres.pd}"></td>
+    </tr>
+</table>
+
+<a href="/customers">Back to Customer List</a>
+
+</body>
+</html>

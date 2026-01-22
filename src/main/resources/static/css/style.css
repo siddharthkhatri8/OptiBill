@@ -1,0 +1,61 @@
+/* =========================
+   GLOBAL SIDEBAR STYLES
+   ========================= */
+
+.sidebar {
+    background-color: #006064;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Logo */
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 30px;
+}
+
+/* Menu items */
+.sidebar .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white !important;
+    text-decoration: none !important;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.sidebar .menu-item i {
+    font-size: 18px;
+}
+
+.sidebar .menu-item:hover {
+    background-color: #004d4d;
+    color: white !important;
+}
+
+/* Divider */
+.sidebar hr {
+    border-color: rgba(255, 255, 255, 0.3);
+    margin: 20px 0;
+}
+
+/* =========================
+   TABLE IMPROVEMENTS
+   ========================= */
+table th,
+table td {
+    vertical-align: middle !important;
+    white-space: nowrap;
+}
+
+thead th {
+    text-align: center;
+}

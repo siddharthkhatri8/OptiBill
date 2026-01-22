@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Brand</title>
+</head>
+<body>
+
+<h2>Add Brand</h2>
+
+<form th:action="@{/brand/save}" th:object="${brand}" method="post">
+    <input type="text" th:field="*{brandName}" placeholder="Brand Name" required><br>
+    <textarea th:field="*{description}" placeholder="Description"></textarea><br>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

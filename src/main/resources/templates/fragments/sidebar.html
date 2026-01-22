@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    
+</head>
+<body>
+
+<div th:fragment="sidebar" class="sidebar">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <span>👓</span>
+        <span>OptiBill</span>
+    </div>
+
+    <!-- MENU -->
+    <a href="/dashboard" class="menu-item">
+        <i class="bi bi-speedometer2"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="/customer/add" class="menu-item">
+        <i class="bi bi-person-plus"></i>
+        <span>Add Customer</span>
+    </a>
+
+    <a href="/customers" class="menu-item">
+        <i class="bi bi-people"></i>
+        <span>Customer List</span>
+    </a>
+
+    <a href="/billing/new" class="menu-item">
+        <i class="bi bi-receipt"></i>
+        <span>Create Invoice</span>
+    </a>
+
+    <a href="/sales/summary" class="menu-item">
+        <i class="bi bi-bar-chart"></i>
+        <span>Sales Summary</span>
+    </a>
+
+    <hr>
+
+    <a href="/frame/add" class="menu-item">
+        <i class="bi bi-eyeglasses"></i>
+        <span>Add Frame</span>
+    </a>
+
+    <a href="/frame/list" class="menu-item">
+        <i class="bi bi-box-seam"></i>
+        <span>Frame List</span>
+    </a>
+
+    <a href="/lens/add" class="menu-item">
+        <i class="bi bi-search"></i>
+        <span>Add Lens</span>
+    </a>
+
+    <a href="/lens/list" class="menu-item">
+        <i class="bi bi-box"></i>
+        <span>Lens List</span>
+    </a>
+
+    <hr>
+
+    <!-- <a href="/admin/dashboard" class="menu-item">
+        <i class="bi bi-gear"></i>
+        <span>Admin Dashboard</span>
+    </a> -->
+
+</div>
+
+</body>
+</html>

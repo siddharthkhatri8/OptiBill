@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Customer Profile</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+        }
+        .stat {
+            width: 30%;
+            text-align: center;
+            background: #006064;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        a {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 15px;
+            background: #006064;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Customer Info -->
+    <div class="card">
+        <h2 th:text="${customer.name}"></h2>
+        <p><b>Phone:</b> <span th:text="${customer.phone}"></span></p>
+        <p><b>Age:</b> <span th:text="${customer.age}"></span></p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat">
+            <h3>Total Prescriptions</h3>
+            <p th:text="${totalPrescriptions}"></p>
+        </div>
+        <div class="stat">
+            <h3>Total Bills</h3>
+            <p th:text="${totalBills}"></p>
+        </div>
+        <div class="stat">
+            <h3>Status</h3>
+            <p>Active</p>
+        </div>
+    </div>
+
+    <!-- Latest Prescription -->
+    <div class="card" th:if="${latestPrescription != null}">
+        <h3>Latest Prescription</h3>
+        <p>
+            <b>Right SPH:</b> <span th:text="${latestPrescription.rightSph}"></span> |
+            <b>Left SPH:</b> <span th:text="${latestPrescription.leftSph}"></span>
+        </p>
+        <p>
+            <b>PD:</b> <span th:text="${latestPrescription.pd}"></span>
+        </p>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <a th:href="@{/customer/dashboard/{id}(id=${customer.id})}">Dashboard</a>
+        <a th:href="@{/prescription/history/{id}(id=${customer.id})}">Prescription History</a>
+        <a th:href="@{/billing/{id}(id=${customer.id})}">Billing</a>
+        <a th:href="@{/customer/notes/{id}(id=${customer.id})}">Notes</a>
+        
+        <a href="/customers">Back to List</a>
+    </div>
+
+</div>
+
+</body>
+</html>

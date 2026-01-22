@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lens Stock Out</title>
+</head>
+<body>
+
+<h2>Stock Out - Lens</h2>
+
+<p style="color:red" th:if="${error}" th:text="${error}"></p>
+
+<form th:action="@{/lens/stockout}" method="post">
+
+    <input type="hidden" name="id" th:value="${lens.id}"/>
+
+    <p><b>Lens Type:</b> <span th:text="${lens.lensType}"></span></p>
+    <p><b>Available Stock:</b> <span th:text="${lens.stock}"></span></p>
+
+    <input type="number" name="quantity" placeholder="Reduce Quantity" required>
+
+    <button type="submit">Update Stock</button>
+</form>
+
+</body>
+</html>

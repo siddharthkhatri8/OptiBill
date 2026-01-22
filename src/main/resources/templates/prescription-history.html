@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Prescription History</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background: #006064;
+            color: white;
+        }
+        h2 { text-align: center; }
+        a {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            text-align: center;
+            padding: 10px;
+            background: #006064;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<h2 th:text="'Prescription History - ' + ${customer.name}"></h2>
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Right SPH</th>
+        <th>Right CYL</th>
+        <th>Right AXIS</th>
+        <th>Left SPH</th>
+        <th>Left CYL</th>
+        <th>Left AXIS</th>
+        <th>PD</th>
+        <th>Action</th>
+        
+    </tr>
+
+    <tr th:each="p : ${prescriptions}">
+        <td th:text="${p.prescriptionDate}"></td>
+        <td th:text="${p.rightSph}"></td>
+        <td th:text="${p.rightCyl}"></td>
+        <td th:text="${p.rightAxis}"></td>
+        <td th:text="${p.leftSph}"></td>
+        <td th:text="${p.leftCyl}"></td>
+        <td th:text="${p.leftAxis}"></td>
+        <td th:text="${p.pd}"></td>
+        <td>
+        <a th:href="@{/prescription/edit/{id}(id=${p.id})}">
+            Edit
+        </a>
+        
+        <a th:href="@{/prescription/delete/{id}(id=${p.id})}"
+       		onclick="return confirm('Are you sure you want to delete this prescription?')">
+       		Delete
+    	</a>
+    	
+    	<a th:href="@{/prescription/print/{id}(id=${p.id})}">Print</a>
+    	
+    </td>
+    </tr>
+</table>
+
+<a href="/customers">Back to Customer List</a>
+
+</body>
+</html>

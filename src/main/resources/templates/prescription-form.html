@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Prescription Entry</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        .box {
+            width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+        }
+        button {
+            background: #006064;
+            color: white;
+            border: none;
+        }
+        h3 { text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Prescription Entry</h3>
+
+    <form th:action="@{/prescription/save}" th:object="${prescription}" method="post">
+
+        <input type="hidden" th:field="*{customer.id}">
+        <input type="hidden" th:field="*{prescriptionDate}">
+
+        <h4>Right Eye</h4>
+        <input type="text" th:field="*{rightSph}" placeholder="SPH">
+        <input type="text" th:field="*{rightCyl}" placeholder="CYL">
+        <input type="text" th:field="*{rightAxis}" placeholder="AXIS">
+
+        <h4>Left Eye</h4>
+        <input type="text" th:field="*{leftSph}" placeholder="SPH">
+        <input type="text" th:field="*{leftCyl}" placeholder="CYL">
+        <input type="text" th:field="*{leftAxis}" placeholder="AXIS">
+
+        <input type="text" th:field="*{pd}" placeholder="PD">
+
+        <button type="submit">Save Prescription</button>
+    </form>
+</div>
+
+</body>
+</html>

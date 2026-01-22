@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Invoice</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    
+    <style>
+#suggestions {
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+}
+</style>    
+</head>
+
+
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <aside class="col-md-2 p-0">
+            <div th:replace="fragments/sidebar :: sidebar"></div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="col-md-10 px-4">
+
+            <div class="d-flex justify-content-between align-items-center pt-4 pb-3 mb-3 border-bottom">
+                <h2><i class="bi bi-receipt"></i> Create Invoice</h2>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <form th:action="@{/billing/save}" method="post">
+
+                        <!-- CUSTOMER -->
+                        <div class="mb-3 position-relative">
+    						<label class="form-label">Customer Name</label>
+    						<input type="text"
+           						id="customerName"
+           						class="form-control"
+           						placeholder="Type customer name..."
+           						autocomplete="off"
+           						required>
+
+    						<input type="hidden" name="customerId" id="customerId" required>
+
+
+    						<div id="suggestions" class="list-group position-absolute w-100"></div>
+						</div>
+						
+						<div class="mb-3">
+    						<label class="form-label">Phone Number</label>
+    						<input type="text" id="phone" class="form-control" readonly>
+						</div>
+						
+						
+						<h5 class="mt-4">Eyesight Details</h5>
+
+<table class="table table-bordered text-center align-middle">
+    <thead class="table-light">
+        <tr>
+            <th rowspan="2">Eye</th>
+            <th colspan="3">Distance Vision (DV)</th>
+            <th colspan="3">Near Vision (NV)</th>
+            <th rowspan="2">ADD</th>
+        </tr>
+        <tr>
+            <th>SPH</th>
+            <th>CYL</th>
+            <th>AXIS</th>
+
+            <th>SPH</th>
+            <th>CYL</th>
+            <th>AXIS</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <!-- RIGHT EYE -->
+        <tr>
+            <th>Right (OD)</th>
+
+            <!-- DV -->
+            <td><input type="text" id="dvRightSph" class="form-control" readonly></td>
+            <td><input type="text" id="dvRightCyl" class="form-control" readonly></td>
+            <td><input type="text" id="dvRightAxis" class="form-control" readonly></td>
+
+            <!-- NV -->
+            <td><input type="text" id="nvRightSph" class="form-control" readonly></td>
+            <td><input type="text" id="nvRightCyl" class="form-control" readonly></td>
+            <td><input type="text" id="nvRightAxis" class="form-control" readonly></td>
+
+            <!-- ADD -->
+            <td><input type="text" id="addRight" class="form-control" readonly></td>
+        </tr>
+
+        <!-- LEFT EYE -->
+        <tr>
+            <th>Left (OS)</th>
+
+            <!-- DV -->
+            <td><input type="text" id="dvLeftSph" class="form-control" readonly></td>
+            <td><input type="text" id="dvLeftCyl" class="form-control" readonly></td>
+            <td><input type="text" id="dvLeftAxis" class="form-control" readonly></td>
+
+            <!-- NV -->
+            <td><input type="text" id="nvLeftSph" class="form-control" readonly></td>
+            <td><input type="text" id="nvLeftCyl" class="form-control" readonly></td>
+            <td><input type="text" id="nvLeftAxis" class="form-control" readonly></td>
+
+            <!-- ADD -->
+            <td><input type="text" id="addLeft" class="form-control" readonly></td>
+        </tr>
+    </tbody>
+</table>
+
+
+						
+
+
+                        <!-- BILL DATE -->
+                        <div class="mb-3">
+                            <label class="form-label">Bill Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   name="billDate"
+                                   th:value="${bill.billDate}">
+                        </div>
+
+                        <!-- AMOUNTS -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Frame Amount</label>
+                                <input type="number" step="0.01"
+       								class="form-control"
+       								name="frameAmount"
+       								oninput="calculateTotal()"
+       								required>
+
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Lens Amount</label>
+                                <input type="number" step="0.01"
+       								class="form-control"
+       								name="lensAmount"
+       								oninput="calculateTotal()"
+       								required>
+
+                            </div>
+                        </div>
+                        
+                        <hr>
+
+<h5>Billing Summary</h5>
+
+<div class="row mb-3">
+    <div class="col-md-4">
+        <label class="form-label">Discount (₹)</label>
+        <input type="number"
+               step="0.01"
+               class="form-control"
+               name="discount"
+               id="discount"
+               value="0"
+               oninput="calculateTotal()">
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Subtotal</label>
+        <input type="text"
+               class="form-control"
+               id="subtotal"
+               readonly>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">GST (18%)</label>
+        <input type="text"
+               class="form-control"
+               id="gst"
+               readonly>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4 offset-md-8">
+        <label class="form-label fw-bold">Total Amount</label>
+        <input type="text"
+               class="form-control fw-bold text-success"
+               id="total"
+               readonly>
+    </div>
+</div>
+                        
+
+                        <button class="btn btn-success">
+                            <i class="bi bi-save"></i> Generate Invoice
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const nameInput = document.getElementById("customerName");
+    const suggestions = document.getElementById("suggestions");
+    const customerIdInput = document.getElementById("customerId");
+
+    // Clear customerId if user types again
+    nameInput.addEventListener("input", () => {
+        customerIdInput.value = "";
+    });
+
+    // Autocomplete search
+    nameInput.addEventListener("keyup", function () {
+        const keyword = this.value.trim();
+
+        if (keyword.length < 2) {
+            suggestions.innerHTML = "";
+            return;
+        }
+
+        fetch(`/api/customers/search?keyword=${keyword}`)
+            .then(res => res.json())
+            .then(data => {
+                suggestions.innerHTML = "";
+
+                data.forEach(c => {
+                    const item = document.createElement("a");
+                    item.className = "list-group-item list-group-item-action";
+                    item.textContent = `${c.name} (${c.phone})`;
+
+                    item.onclick = () => selectCustomer(c);
+                    suggestions.appendChild(item);
+                });
+            });
+    });
+
+    // Prevent form submit if customer not selected
+    document.querySelector("form").addEventListener("submit", function (e) {
+        if (!customerIdInput.value) {
+            alert("Please select a customer from suggestions.");
+            e.preventDefault();
+        }
+    });
+});
+
+function selectCustomer(c) {
+    document.getElementById("customerName").value = c.name;
+    document.getElementById("customerId").value = c.id;
+    document.getElementById("phone").value = c.phone;
+
+    // Distance Vision
+    document.getElementById("dvRightSph").value = c.dvRightSph || "";
+    document.getElementById("dvRightCyl").value = c.dvRightCyl || "";
+    document.getElementById("dvRightAxis").value = c.dvRightAxis || "";
+
+    document.getElementById("dvLeftSph").value = c.dvLeftSph || "";
+    document.getElementById("dvLeftCyl").value = c.dvLeftCyl || "";
+    document.getElementById("dvLeftAxis").value = c.dvLeftAxis || "";
+
+    // Near Vision
+    document.getElementById("nvRightSph").value = c.nvRightSph || "";
+    document.getElementById("nvRightCyl").value = c.nvRightCyl || "";
+    document.getElementById("nvRightAxis").value = c.nvRightAxis || "";
+
+    document.getElementById("nvLeftSph").value = c.nvLeftSph || "";
+    document.getElementById("nvLeftCyl").value = c.nvLeftCyl || "";
+    document.getElementById("nvLeftAxis").value = c.nvLeftAxis || "";
+
+    // ADD
+    document.getElementById("addRight").value = c.addRight || "";
+    document.getElementById("addLeft").value = c.addLeft || "";
+
+    document.getElementById("suggestions").innerHTML = "";
+}
+
+
+// Billing calculation
+function calculateTotal() {
+    const frame = parseFloat(document.querySelector('[name="frameAmount"]').value) || 0;
+    const lens = parseFloat(document.querySelector('[name="lensAmount"]').value) || 0;
+    const discount = parseFloat(document.getElementById("discount").value) || 0;
+
+    const subtotal = frame + lens;
+    const discounted = Math.max(subtotal - discount, 0);
+    const gst = discounted * 0.18;
+    const total = discounted + gst;
+
+    document.getElementById("subtotal").value = subtotal.toFixed(2);
+    document.getElementById("gst").value = gst.toFixed(2);
+    document.getElementById("total").value = total.toFixed(2);
+}
+</script>
+
+
+</body>
+</html>

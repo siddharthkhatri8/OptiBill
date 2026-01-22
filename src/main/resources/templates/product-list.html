@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Product List</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        h2 { text-align: center; }
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background: #006064;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📦 Product Inventory</h2>
+
+<h3 style="text-align:center;">Frames</h3>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Brand</th>
+        <th>Price</th>
+        <th>Stock</th>
+    </tr>
+    <tr th:each="f : ${frames}">
+        <td th:text="${f.id}"></td>
+        <td th:text="${f.frameName}"></td>
+        <td th:text="${f.brand}"></td>
+        <td th:text="${f.price}"></td>
+        <td th:text="${f.stock}"></td>
+    </tr>
+</table>
+
+<h3 style="text-align:center;">Lenses</h3>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Type</th>
+        <th>Brand</th>
+        <th>Power Range</th>
+        <th>Price</th>
+        <th>Stock</th>
+    </tr>
+    <tr th:each="l : ${lenses}">
+        <td th:text="${l.id}"></td>
+        <td th:text="${l.lensType}"></td>
+        <td th:text="${l.brand}"></td>
+        <td th:text="${l.powerRange}"></td>
+        <td th:text="${l.price}"></td>
+        <td th:text="${l.stock}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

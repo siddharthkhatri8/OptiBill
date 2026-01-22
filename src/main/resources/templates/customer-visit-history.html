@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Customer Visit History</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        .container { width: 90%; margin: 30px auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-bottom: 30px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background: #006064;
+            color: white;
+        }
+        h2, h3 { text-align: center; }
+        a {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            text-align: center;
+            padding: 10px;
+            background: #006064;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2 th:text="'Visit History - ' + ${customer.name}"></h2>
+
+    <!-- Prescription Visits -->
+    <h3>Prescription Visits</h3>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Right SPH</th>
+            <th>Left SPH</th>
+            <th>PD</th>
+        </tr>
+        <tr th:each="p : ${prescriptions}">
+            <td th:text="${p.prescriptionDate}"></td>
+            <td th:text="${p.rightSph}"></td>
+            <td th:text="${p.leftSph}"></td>
+            <td th:text="${p.pd}"></td>
+        </tr>
+    </table>
+
+    <!-- Billing Visits -->
+    <h3>Billing Visits</h3>
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Frame Amount</th>
+            <th>Lens Amount</th>
+            <th>Total</th>
+        </tr>
+        <tr th:each="b : ${bills}">
+            <td th:text="${b.billDate}"></td>
+            <td th:text="${b.frameAmount}"></td>
+            <td th:text="${b.lensAmount}"></td>
+            <td th:text="${b.totalAmount}"></td>
+        </tr>
+    </table>
+
+    <a href="/customers">Back to Customer List</a>
+</div>
+
+</body>
+</html>

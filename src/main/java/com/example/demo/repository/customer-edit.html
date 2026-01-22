@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Update Customer</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        .box {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        button {
+            background: #006064;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Update Customer</h2>
+
+    <form th:action="@{/customer/update}" th:object="${customer}" method="post">
+
+        <!-- Hidden ID -->
+        <input type="hidden" th:field="*{id}">
+
+        <input type="text" th:field="*{name}" placeholder="Customer Name" required>
+        <input type="text" th:field="*{phone}" placeholder="Phone Number" required>
+        <input type="number" th:field="*{age}" placeholder="Age" required>
+
+        <input type="text" th:field="*{rightSph}" placeholder="Right Eye SPH">
+        <input type="text" th:field="*{leftSph}" placeholder="Left Eye SPH">
+
+        <button type="submit">Update Customer</button>
+    </form>
+</div>
+
+</body>
+</html>

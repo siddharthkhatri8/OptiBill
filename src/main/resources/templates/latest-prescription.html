@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Latest Prescription</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        .box {
+            width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background: #006064;
+            color: white;
+        }
+        h2, h3 { text-align: center; }
+        a {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            text-align: center;
+            padding: 10px;
+            background: #006064;
+            color: white;
+            text-decoration: none;
+        }
+        .note {
+            text-align: center;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+
+    <h2 th:text="'Latest Prescription - ' + ${customer.name}"></h2>
+
+    <div th:if="${message}" class="note">
+        <p th:text="${message}"></p>
+    </div>
+
+    <table th:if="${prescription != null}">
+        <tr>
+            <th>Eye</th>
+            <th>SPH</th>
+            <th>CYL</th>
+            <th>AXIS</th>
+        </tr>
+        <tr>
+            <td>Right</td>
+            <td th:text="${prescription.rightSph}"></td>
+            <td th:text="${prescription.rightCyl}"></td>
+            <td th:text="${prescription.rightAxis}"></td>
+        </tr>
+        <tr>
+            <td>Left</td>
+            <td th:text="${prescription.leftSph}"></td>
+            <td th:text="${prescription.leftCyl}"></td>
+            <td th:text="${prescription.leftAxis}"></td>
+        </tr>
+        <tr>
+            <th colspan="3">PD</th>
+            <td th:text="${prescription.pd}"></td>
+        </tr>
+    </table>
+
+    <a href="/customers">Back to Customer List</a>
+</div>
+
+</body>
+</html>

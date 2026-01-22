@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Follow-up Reminders</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background: #ff9800;
+            color: white;
+        }
+        h2 {
+            text-align: center;
+            color: #ff9800;
+        }
+        .warn {
+            color: red;
+            font-weight: bold;
+        }
+        a {
+            display: block;
+            width: 220px;
+            margin: 20px auto;
+            text-align: center;
+            padding: 10px;
+            background: #006064;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<h2>⏰ Customer Follow-up Reminders</h2>
+
+<table>
+    <tr>
+        <th>Customer Name</th>
+        <th>Phone</th>
+        <th>Last Prescription Date</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="p : ${reminders}">
+        <td th:text="${p.customer.name}"></td>
+        <td th:text="${p.customer.phone}"></td>
+        <td th:text="${p.prescriptionDate}"></td>
+        <td class="warn">Follow-up Due</td>
+    </tr>
+</table>
+
+<a href="/customers">Back to Customer List</a>
+
+</body>
+</html>

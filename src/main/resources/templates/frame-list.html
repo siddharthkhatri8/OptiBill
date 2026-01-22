@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Frame Inventory</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <aside class="col-md-2 p-0">
+            <div th:replace="fragments/sidebar :: sidebar"></div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="col-md-10 px-4">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex justify-content-between align-items-center pt-4 pb-3 mb-3 border-bottom">
+                <h2><i class="bi bi-eyeglasses"></i> Frame Inventory</h2>
+
+                <a href="/frame/add" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Add Frame
+                </a>
+            </div>
+
+            <!-- TABLE CARD -->
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+
+                    <table class="table table-hover table-striped mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Frame Name</th>
+                                <th>Brand</th>
+                                <th>Price (₹)</th>
+                                <th>Stock</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="f, stat : ${frames}">
+                                <td th:text="${stat.count}"></td>
+                                <td th:text="${f.frameName}"></td>
+                                <td th:text="${f.brand}"></td>
+                                <td th:text="${f.price}"></td>
+
+                                <!-- STOCK COLOR -->
+                                <td>
+                                    <span th:classappend="${f.stock < 5} ? 'text-danger fw-bold' : 'text-success'"
+                                          th:text="${f.stock}">
+                                    </span>
+                                </td>
+
+                                <!-- ACTIONS -->
+                                <td class="text-center">
+                                    <a th:href="@{/frame/edit/{id}(id=${f.id})}"
+                                       class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <a th:href="@{/frame/stockin/{id}(id=${f.id})}"
+                                       class="btn btn-sm btn-success">
+                                        <i class="bi bi-box-arrow-in-down"></i>
+                                    </a>
+
+                                    <a th:href="@{/frame/stockout/{id}(id=${f.id})}"
+                                       class="btn btn-sm btn-secondary">
+                                        <i class="bi bi-box-arrow-up"></i>
+                                    </a>
+
+                                    <a th:href="@{/frame/delete/{id}(id=${f.id})}"
+                                       class="btn btn-sm btn-danger"
+                                       onclick="return confirm('Delete this frame?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(frames)}">
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    No frames available
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

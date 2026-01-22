@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Brand List</title>
+</head>
+<body>
+
+<h2>Brands</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Brand Name</th>
+        <th>Description</th>
+    </tr>
+
+    <tr th:each="b : ${brands}">
+        <td th:text="${b.id}"></td>
+        <td th:text="${b.brandName}"></td>
+        <td th:text="${b.description}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

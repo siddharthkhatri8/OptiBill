@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Frame</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- SIDEBAR -->
+        <aside class="col-md-2 p-0">
+            <div th:replace="fragments/sidebar :: sidebar"></div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="col-md-10 px-4">
+
+            <!-- PAGE HEADER -->
+            <div class="d-flex justify-content-between align-items-center pt-4 pb-3 mb-3 border-bottom">
+                <h2><i class="bi bi-eyeglasses"></i> Add Frame</h2>
+            </div>
+
+            <!-- FORM CARD -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <form th:action="@{/frame/save}"
+                          th:object="${frame}"
+                          method="post">
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Frame Name</label>
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{frameName}"
+                                       placeholder="Enter frame name"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Brand</label>
+                                <input type="text"
+                                       class="form-control"
+                                       th:field="*{brand}"
+                                       placeholder="Brand name"
+                                       required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Price (₹)</label>
+                                <input type="number"
+                                       step="0.01"
+                                       class="form-control"
+                                       th:field="*{price}"
+                                       placeholder="Frame price"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Initial Stock</label>
+                                <input type="number"
+                                       class="form-control"
+                                       th:field="*{stock}"
+                                       placeholder="Stock quantity"
+                                       required>
+                            </div>
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-save"></i> Save Frame
+                        </button>
+
+                        <a href="/frame/list" class="btn btn-secondary ms-2">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

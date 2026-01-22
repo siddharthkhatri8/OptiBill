@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Customer Notes</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; }
+        .box {
+            width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        button {
+            background: #006064;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2 th:text="'Notes - ' + ${customer.name}"></h2>
+
+    <form th:action="@{/customer/notes/save}"
+          th:object="${customer}" method="post">
+
+        <input type="hidden" th:field="*{id}"/>
+
+        <textarea th:field="*{notes}"
+                  rows="6"
+                  placeholder="Enter customer notes here...">
+        </textarea>
+
+        <button type="submit">Save Notes</button>
+    </form>
+</div>
+
+</body>
+</html>
